@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TOEIC | ITC</title>
+    <link rel="icon" href="https://itc-indonesia.com/scanqr/assets/images/icons/favicon.ico">
+    <link rel="stylesheet" href="./assets/css/scanqr.css">
+</head>
+<body class="login-page">
+<main id="login-view" class="login-card">
+    <img class="block h-auto w-full" src="./assets/images/itc_toeic2.png" width="1370" height="285" alt="ITC dan TOEIC">
+    <div class="login-content">
+        <form id="dob-form" novalidate>
+            <label class="font-semibold" for="dob">Tanggal lahir</label>
+            <p id="dob-format" class="mb-2 mt-1 text-sm text-slate-600">Pilih tanggal lahir dari kalender.</p>
+            <input id="dob" name="dob" type="date" autocomplete="bday" required max="2026-12-22" aria-describedby="dob-format dob-error">
+            <p id="dob-error" class="mt-2 text-sm text-red-800" role="alert" hidden></p>
+            <button class="verify-button" type="submit">Verifikasi</button>
+        </form>
+    </div>
+    <footer class="login-footer">Butuh bantuan? <a href="mailto:info@itc-indonesia.com">info@itc-indonesia.com</a></footer>
+</main>
+
+<main id="report-view" class="mx-auto w-full max-w-3xl" hidden>
+    <img class="report-banner" src="./assets/images/itc_toeic2.png" width="1370" height="285" alt="ITC and TOEIC">
+    <article class="report-card">
+        <h1 class="text-center text-2xl font-bold tracking-tight sm:text-4xl">TOEIC Score Report</h1>
+        <dl class="mt-6 divide-y divide-slate-200 border border-slate-300">
+            <div class="report-row"><dt>Name</dt><dd>Wildan Obit Waluyo</dd></div>
+            <div class="report-row"><dt>Date of Birth</dt><dd>22-05-2003</dd></div>
+            <div class="report-row"><dt>Test Date</dt><dd>12-01-2026</dd></div>
+            <div class="report-row"><dt>Result No</dt><dd>1999775</dd></div>
+            <div class="report-row"><dt>Valid Until</dt><dd>12-01-2028</dd></div>
+        </dl>
+        <section class="border border-t-0 border-slate-300" aria-labelledby="scores-title">
+            <h2 id="scores-title" class="section-title">Score &amp; CEFR Level</h2>
+            <dl class="divide-y divide-slate-200">
+                <div class="report-row">
+                    <dt>Listening Score</dt>
+                    <dd class="flex flex-wrap items-center justify-between gap-2">
+                        <span>95</span>
+                        <span class="cefr-badge"><b>A1</b> CEFR Level</span>
+                    </dd>
+                </div>
+                <div class="report-row">
+                    <dt>Reading Score</dt>
+                    <dd class="flex flex-wrap items-center justify-between gap-2">
+                        <span>95</span>
+                        <span class="cefr-badge"><b>A1</b> CEFR Level</span>
+                    </dd>
+                </div>
+                <div class="report-row bg-slate-50">
+                    <dt>Total Score</dt><dd class="text-xl font-bold text-emerald-800">190</dd>
+                </div>
+            </dl>
+        </section>
+        <section class="scale-panel" aria-labelledby="cefr-title">
+            <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <h2 id="cefr-title" class="font-bold">CEFR Level</h2>
+                <p class="text-xs text-slate-600">Common European Framework of Reference</p>
+            </div>
+            <div class="scale-row">
+                <h3 class="scale-label">Listening<span class="sr-only">: A1</span></h3>
+                <div class="scale-cells" aria-hidden="true">
+                    <span class="scale-cell current">A1</span>
+                    <span class="scale-cell">A2</span>
+                    <span class="scale-cell">B1</span>
+                    <span class="scale-cell">B2</span>
+                    <span class="scale-cell">C1</span>
+                    <span class="scale-cell">C2</span>
+                </div>
+            </div>
+            <div class="scale-row">
+                <h3 class="scale-label">Reading<span class="sr-only">: A1</span></h3>
+                <div class="scale-cells" aria-hidden="true">
+                    <span class="scale-cell current">A1</span>
+                    <span class="scale-cell">A2</span>
+                    <span class="scale-cell">B1</span>
+                    <span class="scale-cell">B2</span>
+                    <span class="scale-cell">C1</span>
+                    <span class="scale-cell">C2</span>
+                </div>
+            </div>
+            <div class="scale-row" aria-hidden="true">
+                <div></div>
+                <div class="grid grid-cols-3 gap-1">
+                    <span class="scale-group">Basic User</span>
+                    <span class="scale-group">Independent User</span>
+                    <span class="scale-group">Proficient User</span>
+                </div>
+            </div>
+        </section>
+        <p class="mt-6 text-center text-sm italic leading-relaxed text-slate-600">“This is to verify that the above TOEIC test taker's score is VALID and OFFICIAL. Please be aware that this verification does not serve as a substitute for the official TOEIC score report.”</p>
+        <button id="back-button" class="verify-button" type="button">Kembali</button>
+    </article>
+</main>
+
+<script>
+    const requiredDate = "2003-05-22";
+    const form = document.getElementById("dob-form");
+    const dob = document.getElementById("dob");
+    const error = document.getElementById("dob-error");
+    const loginView = document.getElementById("login-view");
+    const reportView = document.getElementById("report-view");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        error.hidden = true;
+        dob.removeAttribute("aria-invalid");
+
+        if (!dob.value) {
+            error.textContent = "Tanggal lahir wajib diisi.";
+            error.hidden = false;
+            dob.setAttribute("aria-invalid", "true");
+            dob.focus();
+            return;
+        }
+
+        if (dob.value !== requiredDate) {
+            error.textContent = "Tanggal lahir tidak sesuai.";
+            error.hidden = false;
+            dob.setAttribute("aria-invalid", "true");
+            dob.focus();
+            return;
+        }
+
+        loginView.hidden = true;
+        reportView.hidden = false;
+        document.body.className = "report-page";
+        window.scrollTo(0, 0);
+    });
+
+    document.getElementById("back-button").addEventListener("click", () => {
+        reportView.hidden = true;
+        loginView.hidden = false;
+        document.body.className = "login-page";
+        dob.focus();
+    });
+</script>
+</body>
+</html>
